@@ -11,7 +11,8 @@
 
 ["userdata"]
 "first_lba" = 3094592
-"last_lba" = 64007162
+# 512 GB unit: partition-size:userdata = 0x77AD3BB000 = 125,490,107 x 4 KiB blocks
+"last_lba" = 128584698
 "lba_bytes" = 4096
 
 
@@ -261,9 +262,10 @@ ramdisk_max_bytes = 199229440
 ["os_overrides"."macos-27.3-26C5035r"."payload"."adt"]
 # T6050, the chip of Mac17,11.
 "chip_id" = "6050"
-# The 6 GiB bootstrap window spans the high bank. DarwinBoot lists the holes
-# and firmware reservations so XNU skips them when creating VM pages.
-"owned_memory_size" = "0x180000000"
+# 9 GiB bootstrap window (the value zus12873 runs daily on a 12 GiB unit). The core only
+# validates up to 8 GiB; the workflow raises that bound before the build.
+# DarwinBoot lists the holes and firmware reservations so XNU skips them when creating VM pages.
+"owned_memory_size" = "0x240000000"
 "owned_memory_excluded_ranges" = 64
 # DarwinBoot records where the payload RAM disk and the entry's initrd buffer lie in the firmware's memory map
 # (sysctl kern.boot_payload_memory).
@@ -283,7 +285,7 @@ ramdisk_max_bytes = 199229440
 "skip_setup" = false
 # The persistent Data store sits below the 1 GiB log reserve at the end of userdata and must clear the root image
 # (16.4 GiB with OS, SystemOS, App and their .vroot tables). 215 GiB overlapped it by 36 MiB; 210 GiB leaves 5 GiB.
-"data_gib" = 210
+"data_gib" = 390
 # The owner apfs_boot_util for the read-only root container (launchd mount-phase-1/2), with apfs-boot-shim=1.
 "boot_shims" = true
 # The audio server plug-in as a macOS driver bundle in /Library/Audio/Plug-Ins/HAL (Library/ files of the addon).
