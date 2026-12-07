@@ -195,6 +195,24 @@ jobs:
           else:
               raise SystemExit('PAC script does not carry the expected outlined range line')
           PYTHON
+      - name: Raise the owned-memory validation cap
+        run: |
+          # unixnu/devicetree.py rejects owned_memory_size above 8 GiB; a 12 GiB unit can carry a
+          # 9 GiB window (zus12873 runs 0x240000000 daily on this board). Raise only the bound.
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          path = Path('UniXNU/scripts/unixnu/devicetree.py')
+          text = path.read_text()
+          before = "0x10000000 <= size <= 0x200000000"
+          after = "0x10000000 <= size <= 0x300000000"
+          if before in text:
+              path.write_text(text.replace(before, after, 1))
+              print('owned-memory cap raised to 0x300000000')
+          elif after in text:
+              print('owned-memory cap already raised')
+          else:
+              raise SystemExit('devicetree.py does not carry the expected owned-memory bound')
+          PYTHON
       - name: Prepare installation
         working-directory: UniXNU
         run: |
