@@ -223,7 +223,8 @@ ramdisk_max_bytes = 199229440
 
 ["os_overrides"."macos-27.3-26C5035r"."payload"]
 "timeout" = 1
-"panic_screen" = false
+# Keep the panic screen on while the storage geometry is being validated.
+"panic_screen" = true
 # The macOS kernel collection (137 MiB), the Data seed (20 MiB) and the GPU addon (the Metal plugin and Turnip, zlib-compressed).
 # iPadOS 17 and 26 images boot on this device with 208 MiB.
 "size_mib" = 256
@@ -262,10 +263,10 @@ ramdisk_max_bytes = 199229440
 ["os_overrides"."macos-27.3-26C5035r"."payload"."adt"]
 # T6050, the chip of Mac17,11.
 "chip_id" = "6050"
-# 9 GiB bootstrap window (the value zus12873 runs daily on a 12 GiB unit). The core only
-# validates up to 8 GiB; the workflow raises that bound before the build.
+# Back to the 6 GiB window this board already booted with, while the storage geometry
+# change is validated; the 9 GiB window is a separate experiment.
 # DarwinBoot lists the holes and firmware reservations so XNU skips them when creating VM pages.
-"owned_memory_size" = "0x240000000"
+"owned_memory_size" = "0x180000000"
 "owned_memory_excluded_ranges" = 64
 # DarwinBoot records where the payload RAM disk and the entry's initrd buffer lie in the firmware's memory map
 # (sysctl kern.boot_payload_memory).
