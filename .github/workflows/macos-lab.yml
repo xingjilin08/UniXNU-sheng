@@ -63,8 +63,9 @@ jobs:
       - name: Check out firmware sources
         uses: actions/checkout@v4
         with:
-          repository: UniXNU/uefi-sheng
-          ref: 4e782bdcb040f3e5b1754b7f11f28a75e1a98871
+          # 12 GiB memory map (MemoryMapLib.c): lvmixj/uefi-sheng@addfb9e4
+          repository: lvmixj/uefi-sheng
+          ref: addfb9e4ca0ae96720cf3ebbe5a0247a77849e48
           path: uefi-sheng
           submodules: false
       - uses: actions/setup-python@v5
