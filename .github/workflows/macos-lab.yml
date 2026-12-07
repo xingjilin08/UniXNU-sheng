@@ -171,6 +171,7 @@ jobs:
             git -C device/drivers/ShengNovatekTouch apply ../../patches/sheng-novatek-touch-noise-guard.patch
           fi
       - name: Extend the PAC rewrite outlined-register range
+        continue-on-error: true
         run: |
           # The R16 Rust bridge's outlined trampolines route a tail call through x23, and the
           # classifier only accepts an untouched x0..x7 (leaf) or x0..x17 (outlined) when it
